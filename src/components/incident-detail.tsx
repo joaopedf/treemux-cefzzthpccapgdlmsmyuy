@@ -4,11 +4,11 @@ import { Incident } from "@/lib/types";
 import { MetricsPanel } from "./metrics-panel";
 import { Timeline } from "./timeline";
 import { InvestigationChat } from "./investigation-chat";
+import { InvestigationSteps } from "./investigation-steps";
 import { SeverityBadge, StatusIndicator } from "./severity-badge";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import {
   Clock,
   Server,
@@ -83,6 +83,8 @@ export function IncidentDetail({ incident }: { incident: Incident }) {
             </span>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-2">
+            <InvestigationSteps incident={incident} />
+            <div className="my-3 border-t border-surface-4" />
             <Timeline events={incident.timeline} />
           </div>
         </div>
