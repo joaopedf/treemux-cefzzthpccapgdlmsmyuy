@@ -4,6 +4,7 @@ import { useAppStore } from "@/lib/store";
 import { IncidentList } from "./incident-list";
 import { IncidentDetail } from "./incident-detail";
 import { CreateIncidentDialog } from "./create-incident-dialog";
+import { LiveClock } from "./live-clock";
 import { motion } from "framer-motion";
 import {
   Shield,
@@ -65,8 +66,11 @@ function StatusBar() {
           {investigating} INVESTIGATING
         </span>
       )}
-      <span className="ml-auto font-mono text-[9px] text-muted-foreground/40">
-        REFLEX v0.1.0 | AI-NATIVE INCIDENT RESPONSE
+      <span className="ml-auto flex items-center gap-3">
+        <LiveClock />
+        <span className="font-mono text-[9px] text-muted-foreground/40">
+          REFLEX v0.1.0
+        </span>
       </span>
     </div>
   );

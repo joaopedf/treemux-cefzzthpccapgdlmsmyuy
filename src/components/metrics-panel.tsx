@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { Incident } from "@/lib/types";
 import { motion } from "framer-motion";
+import { Sparkline } from "./sparkline";
 import {
   AlertTriangle,
   Timer,
@@ -32,6 +33,12 @@ function MetricCard({
     critical: "text-neon-red border-neon-red/20",
   };
 
+  const sparklineColor = {
+    ok: "text-neon-green",
+    warn: "text-neon-amber",
+    critical: "text-neon-red",
+  };
+
   const glowClass = {
     ok: "",
     warn: "glow-amber",
@@ -55,18 +62,29 @@ function MetricCard({
           {label}
         </span>
       </div>
-      <div className="flex items-baseline gap-1">
-        <span
-          className={cn(
-            "font-mono text-xl font-bold tabular-nums",
-            statusColors[status].split(" ")[0]
-          )}
-        >
-          {value.toLocaleString()}
-        </span>
-        <span className="font-mono text-[10px] text-muted-foreground">
-          {unit}
-        </span>
+      <div className="flex items-end justify-between gap-2">
+        <div className="flex items-baseline gap-1">
+          <span
+            className={cn(
+              "font-mono text-xl font-bold tabular-nums",
+              statusColors[status].split(" ")[0]
+            )}
+          >
+            {typeof value === "number" && value % 1 !== 0
+              ? value.toFixed(1)
+              : value.toLocaleString()}
+          </span>
+          <span className="font-mono text-[10px] text-muted-foreground">
+            {unit}
+          </span>
+        </div>
+        <Sparkline
+          baseValue={value}
+          variance={value * 0.1}
+          color={sparklineColor[status]}
+          width={60}
+          height={20}
+        />
       </div>
     </motion.div>
   );
